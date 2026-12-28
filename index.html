@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<!--
+JP's Legacy Painting LLC, Wenatchee WA. Spec demo by Foresight Productions.
+Idea: metallic epoxy only moves until it sets. So the headline is poured into the Perez family's own floor, you stir it in, and it comes back out as the floor they finished.
+Motion verb: swirl. The words, the pigment, the color you pick. Nothing else on the page moves.
+Signature moment: "Go on, stir the floor." smears into the marble veins, the view lifts to the pool, and the same pearl pigment unwinds into "Then it sets." Two and a half swipes.
+Material: one 1536 px photo of their bronze metallic floor, moved by a shader that comes to rest on the untouched photo. Then their epoxy crew, their spiked shoes, somebody's socks.
+Fonts: Boldonse for the few big lines, Instrument Sans for everything a customer reads.
+Color: committed, taken from that floor and pool, plus the lime on their truck.
+ umber  oklch(21% .025 45)    bronze oklch(40% .065 55)    pearl oklch(93% .008 350)
+ teal   oklch(33% .055 205)   pool   oklch(86% .045 205)   lime  oklch(80% .22 141)
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JP's Legacy Painting | Metallic epoxy floors, painting and drywall, Wenatchee WA</title>
+<link rel="icon" type="image/png" href="assets/icon.png">
+<link rel="apple-touch-icon" href="assets/icon.png">
+<meta name="description" content="Metallic epoxy floors, interior and exterior painting and drywall by the Perez family of Wenatchee, since 2019. Free written estimates. (509) 421-0717.">
+<meta name="robots" content="noindex, follow">
+<meta name="theme-color" content="#23150e">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JP's Legacy Painting">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://foresight-productions.github.io/fp-demo-jpslegacy/">
+<meta property="og:title" content="Go on, stir the floor.">
+<meta property="og:description" content="Metallic epoxy floors, painting and drywall by the Perez family of Wenatchee, WA.">
+<meta property="og:image" content="https://foresight-productions.github.io/fp-demo-jpslegacy/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A bronze and pearl metallic epoxy floor with the headline swirling into it">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Go on, stir the floor.">
+<meta name="twitter:description" content="Metallic epoxy floors, painting and drywall by the Perez family of Wenatchee, WA.">
+<meta name="twitter:image" content="https://foresight-productions.github.io/fp-demo-jpslegacy/assets/og.jpg">
+<link rel="preload" href="assets/boldonse.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/instrument.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HousePainter","name":"JP's Legacy Painting LLC","url":"https://jpslegacypainting.com/","telephone":"+1-509-421-0717","email":"projects@jpslegacypainting.com","foundingDate":"2019","founder":[{"@type":"Person","name":"Tony Perez"},{"@type":"Person","name":"Johanna Perez"}],"address":{"@type":"PostalAddress","addressLocality":"Wenatchee","addressRegion":"WA","addressCountry":"US"},"openingHoursSpecification":{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"08:00","closes":"17:00"},"areaServed":["Wenatchee","East Wenatchee","Chelan","Manson","Leavenworth","Cashmere","Entiat","Orondo","Quincy","Waterville","Malaga","Omak","Okanogan","Tonasket","Brewster","Rock Island"],"sameAs":["https://www.facebook.com/jpslegacypainting","https://www.instagram.com/jpslegacypainting"]}</script>
+<script>if(!matchMedia('(prefers-reduced-motion:reduce)').matches)document.documentElement.className='cine'</script>
+<style>
+@font-face{font-family:Boldonse;src:url(assets/boldonse.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Instrument Sans';src:url(assets/instrument.woff2) format('woff2');font-weight:400 700;font-display:swap}
+@font-face{font-family:BoldFall;src:local('Arial Black'),local('Arial Bold');size-adjust:118%;ascent-override:125%;descent-override:48%;line-gap-override:0%}
+:root{--umber:oklch(21% .025 45);--bronze:oklch(40% .065 55);--pearl:oklch(93% .008 350);--teal:oklch(33% .055 205);--pool:oklch(86% .045 205);--lime:oklch(80% .22 141);--g:clamp(20px,4.4vw,72px);--big:Boldonse,BoldFall,sans-serif}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:84px}
+body{font:400 17px/1.5 'Instrument Sans',system-ui,sans-serif;color:var(--umber);background:var(--pearl);overflow-x:clip}
+::selection{background:var(--lime);color:var(--umber)}
+img,picture{display:block;max-width:100%}img{height:auto}
+a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}
+:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+h1,h2{font:400 1em/1.5 var(--big);text-wrap:balance}
+h2{font-size:clamp(30px,4.3vw,68px);line-height:1.42}
+button,input,textarea{font:inherit;color:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:12px 22px;border:0;border-radius:4px;background:var(--umber);color:var(--pearl);font-weight:600;text-decoration:none;cursor:pointer;transition:background-color .2s}
+.btn:hover{background:var(--bronze)}
+.btn.li{background:var(--lime);color:var(--umber)}.btn.li:hover{background:oklch(87% .19 141)}
+.skip{position:fixed;left:12px;top:-80px;z-index:99;background:var(--lime);padding:12px 18px}.skip:focus{top:12px}
+
+#nav{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:10px var(--g);color:var(--pearl);transition:background-color .3s}
+#nav.solid{background:var(--umber)}
+.brand{display:flex;align-items:center;gap:12px;min-height:48px;text-decoration:none;font-weight:600;position:relative;z-index:2}
+.brand img{width:64px;height:46px}
+.nav-links{display:flex;align-items:center;gap:30px}
+.nav-links a{white-space:nowrap;text-decoration:none;font-weight:500;min-height:44px;display:flex;align-items:center}
+.nav-links a:hover{text-decoration:underline}
+.nav-links .tel{font-weight:700;color:var(--lime)}
+.nav-toggle{display:none}
+@media(min-width:769px){#nav{background:var(--umber)}.cine .scene::after{display:none!important}}
+@media(max-width:1000px){.nav-links{gap:18px;font-size:16px}}
+@media(max-width:768px){
+ #nav{padding-block:8px}.brand img{width:56px;height:40px}
+ .nav-toggle{display:grid;place-content:center;gap:7px;width:48px;height:48px;margin-right:-10px;background:none;border:0;cursor:pointer;position:relative;z-index:2}
+ .nav-toggle i{display:block;width:26px;height:3px;background:currentColor;transition:transform .25s}
+ #nav.open .nav-toggle i:first-child{transform:translateY(5px) rotate(45deg)}#nav.open .nav-toggle i:last-child{transform:translateY(-5px) rotate(-45deg)}
+ .nav-links{position:fixed;inset:0;flex-direction:column;align-items:flex-start;justify-content:center;gap:10px;padding:90px var(--g) 60px;background:var(--teal);visibility:hidden;opacity:0;transition:opacity .2s,visibility .2s}
+ #nav.open .nav-links{visibility:visible;opacity:1}
+ .nav-links a{font:400 21px/1.6 var(--big);min-height:58px}
+}
+
+/* the floor */
+.top{position:relative;background:var(--umber);color:var(--pearl)}
+.a{position:relative;height:100svh;min-height:560px;overflow:clip}
+.a>picture,.a>picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
+.a>picture::after{content:"";position:absolute;inset:0;background:linear-gradient(oklch(21% .025 45/.3),oklch(21% .025 45/.15) 45%,oklch(21% .025 45/.66))}
+h1{position:absolute;left:var(--g);right:var(--g);top:clamp(92px,17svh,190px);font-size:min(16.6vw,10.4svh);line-height:1.42}
+.ln{display:inline-block}
+.low{position:absolute;left:var(--g);right:var(--g);bottom:clamp(22px,5svh,54px);max-width:35rem}
+.low p{font-size:clamp(17px,1.45vw,21px);line-height:1.42;font-weight:500;margin-bottom:18px;text-wrap:pretty}
+.act{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center}
+.act .t{font-weight:600;min-height:48px;display:flex;align-items:center}
+.b{position:relative}
+.b img.room{width:100%;max-height:120svh;object-fit:cover;object-position:50% 40%}
+.done{padding:34px var(--g) 60px}
+.done h2{font-size:min(16.6vw,10svh);line-height:1.42}
+@media(min-width:900px){h1,.done h2{font-size:min(9.2vw,16.5svh)}h1{top:clamp(84px,13svh,150px)}}
+.done p{max-width:31rem;font-size:clamp(17px,1.45vw,21px);line-height:1.42;font-weight:500;margin-top:8px}
+.home canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .5s;touch-action:pan-y}
+.home canvas.on{opacity:1}
+.stirhint{display:none}
+.cine #top{height:350svh}
+.cine .scene{position:sticky;top:0;height:100svh;overflow:clip}
+.cine .a,.cine .b{position:absolute;inset:0;height:auto;min-height:0;overflow:visible}
+.cine .a{pointer-events:none}.cine .a a{pointer-events:auto}
+.cine .b img.room{position:absolute;inset:0;height:100%;max-height:none;z-index:1;opacity:0;object-position:50% 27%}
+.cine .home{position:absolute;inset:0;z-index:2}
+.cine h1,.cine .low{z-index:5}
+.cine .done{position:absolute;z-index:5;left:0;right:0;bottom:0;padding-bottom:clamp(30px,6svh,64px);visibility:hidden;pointer-events:none}
+.cine .shade{position:absolute;inset:auto 0 0;height:56%;z-index:4;pointer-events:none;background:linear-gradient(transparent,oklch(17% .022 45/.42) 55%,oklch(17% .022 45/.72))}
+.cine .scene::after{content:"";position:absolute;inset:0 0 auto;height:120px;z-index:4;pointer-events:none;background:linear-gradient(oklch(17% .022 45/.72),transparent)}
+.cine.gl h1 .ln{opacity:0}.cine.gl .b img.room{opacity:1}.cine:not(.gl) .done h2 .ln{opacity:1!important}
+@media(max-width:768px){.cine .done{padding-bottom:86px}}
+@media(max-width:768px) and (min-height:700px){h1{top:19svh}}
+
+/* what needs doing */
+.need{padding:clamp(56px,7vw,110px) var(--g);position:relative}
+.need .lead{max-width:39rem;margin:10px 0 26px}
+.need details{border-top:2px solid var(--umber)}.need details:last-of-type{border-bottom:2px solid var(--umber)}
+.need summary{list-style:none;cursor:pointer;min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px;font-size:clamp(20px,2vw,28px);font-weight:600;line-height:1.2;padding:12px 0}
+.need summary::-webkit-details-marker{display:none}
+.need summary svg{flex:none;width:24px;height:24px;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.need [open] summary svg{transform:rotate(225deg)}
+.need .in{padding-bottom:26px}.need details:not([open]) .in{display:none}.need .in p{max-width:33rem;margin:16px 0 18px}
+.need .in img{width:100%;aspect-ratio:4/3;object-fit:cover}
+@media(min-width:900px){.need{min-height:860px}.need>*{width:41%}.need h2{width:41%}
+ .need .in picture,.need .in>img{position:absolute;top:0;right:0;width:52vw;height:100%;max-width:1100px;aspect-ratio:auto;object-fit:cover}.need .in p{margin-top:0}}
+
+/* the mix */
+.mix{background:var(--teal);color:var(--pearl);padding:clamp(56px,7vw,110px) var(--g);display:grid;gap:26px clamp(30px,5vw,90px)}
+.mix p{max-width:34rem;margin-top:10px}
+.tray{position:relative;aspect-ratio:1.36;touch-action:pan-y;overflow:hidden;cursor:grab;background:var(--umber)}
+.tray>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+fieldset{border:0;padding:0;min-width:0}legend{font-weight:600;padding:0;margin-bottom:8px}
+.sw{display:flex;gap:6px}
+.sw label{position:relative;flex:0 1 54px;aspect-ratio:1;min-width:44px;cursor:pointer}
+.sw input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;margin:0;z-index:1}
+.sw span{position:absolute;inset:3px;border-radius:50%;background:var(--c);transition:inset .25s cubic-bezier(.2,.8,.2,1)}
+.sw input:checked+span{inset:8px;outline:3px solid var(--pearl);outline-offset:3px}
+.sw input:focus-visible+span{outline:3px solid var(--lime);outline-offset:3px}
+.sets{display:grid;gap:18px}[hidden]{display:none!important}html:not(.gl) .dr{display:none}
+.tray::after{content:"";position:absolute;inset:0;background:var(--b,transparent);mix-blend-mode:color;opacity:.8}.tray:has(canvas.on)::after{display:none}.tray canvas{z-index:1}
+.name{font-size:clamp(19px,1.7vw,24px);font-weight:600;line-height:1.3}
+@media(min-width:900px){.mix{grid-template-columns:1.25fr 1fr;grid-template-rows:auto auto 1fr}.mix>:not(.tray){grid-column:2}.tray{grid-column:1;grid-row:1/4;aspect-ratio:auto;min-height:620px}}
+
+/* shoes */
+.walk{background:var(--pool);padding:clamp(56px,7vw,110px) 0 0}
+.walk h2{padding:0 var(--g);margin-bottom:26px}
+.st{display:grid;grid-template-columns:1fr 1fr;gap:28px 12px;padding:0 var(--g)}
+.st figure img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.st figcaption{padding-top:12px;line-height:1.42}
+.st b{display:block;font-size:20px;line-height:1.3;margin-bottom:4px}
+.st .wide{grid-column:1/-1;margin:0 calc(var(--g)*-1);position:relative}
+.st .wide img{aspect-ratio:1.09}
+.st .wide figcaption{padding:16px var(--g) 44px}
+@media(min-width:760px){.st{grid-template-columns:1fr 1fr 1.42fr;gap:clamp(16px,2vw,32px);padding-bottom:clamp(56px,7vw,110px);align-items:start}.st .wide{grid-column:auto;margin:0}.st .wide img{aspect-ratio:1.42/1.333}.st .wide figcaption{padding:12px 0 0}}
+
+/* the family */
+.fam{background:var(--lime);padding:clamp(56px,7vw,110px) var(--g) 0;display:grid;gap:0 clamp(30px,5vw,90px);overflow:clip}
+.fam p{max-width:35rem;margin-top:14px}
+.fam .tony{width:min(74%,330px);margin:18px 0 0 auto;align-self:end}
+.said{display:grid;align-content:start;gap:22px;padding-top:26px}
+.said blockquote{font-weight:500;font-size:19px;line-height:1.38;max-width:33rem;text-wrap:pretty}
+.said footer{font-size:16px;font-weight:400;margin-top:6px}
+@media(min-width:900px){.fam{grid-template-columns:1.2fr 1fr;grid-template-rows:auto 1fr}.fam .tony{grid-column:2;grid-row:1/3;width:min(100%,520px);margin:0 auto}.said{padding-bottom:clamp(56px,7vw,110px)}}
+
+/* the end */
+.end{background:var(--umber);color:var(--pearl);display:grid}
+.pour{position:relative;padding:clamp(56px,7vw,110px) var(--g) 40px;overflow:hidden;min-height:400px;display:flex;flex-direction:column;justify-content:space-between;gap:30px}
+.pour>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pour::after{content:"";position:absolute;inset:0;background:linear-gradient(oklch(17% .022 45/.62),oklch(17% .022 45/.3) 50%,oklch(17% .022 45/.72));pointer-events:none;z-index:1}
+.pour>div:not(.home){position:relative;z-index:2;pointer-events:none}.pour a{pointer-events:auto}
+.pour .home{position:absolute;inset:0}
+.num{font:400 clamp(27px,8.7vw,60px)/1.6 var(--big);display:inline-block;text-decoration:none;white-space:nowrap}
+.num:hover{text-decoration:underline;text-decoration-thickness:3px}
+.pour p{font-weight:500}
+.ask{padding:44px var(--g) 50px;background:var(--pearl);color:var(--umber)}
+.ask form{display:grid;gap:14px;max-width:36rem}
+.ask label{font-weight:600;display:grid;gap:5px}
+.ask input,.ask textarea{width:100%;border:2px solid var(--umber);border-radius:4px;background:oklch(98% .004 350);padding:11px 13px;min-height:50px;font-weight:400;resize:vertical}
+.ask input:focus-visible,.ask textarea:focus-visible{outline-color:var(--teal)}
+.note:empty{display:none}.note{font-weight:600}
+.facts{margin-top:30px;display:grid;gap:12px;max-width:36rem;font-size:16px}
+@media(min-width:900px){.end{grid-template-columns:1.1fr 1fr}.pour{min-height:620px}.num{font-size:clamp(34px,4.35vw,72px)}.ask{padding-block:clamp(56px,7vw,110px)}}
+.foot{background:var(--umber);color:var(--pearl);padding:26px var(--g);display:flex;flex-wrap:wrap;gap:6px 30px;align-items:center;justify-content:space-between;font-size:16px}
+.foot div{display:flex;flex-wrap:wrap;gap:0 22px}.foot a{min-height:44px;display:inline-flex;align-items:center}
+.bar{display:none}
+@media(max-width:768px){
+ .bar{position:fixed;inset:auto 0 0;z-index:40;display:grid;grid-template-columns:1.25fr 1fr;transition:transform .3s,visibility .3s;padding-bottom:env(safe-area-inset-bottom);background:var(--umber);border-top:2px solid var(--umber)}
+ .bar.off{transform:translateY(110%);visibility:hidden}
+ .bar a{min-height:56px;display:grid;place-items:center;text-decoration:none;font-weight:600;font-size:16px;color:var(--pearl)}.bar a:first-child{background:var(--lime);color:var(--umber)}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#need">Skip to what we do</a>
+<nav id="nav" aria-label="Main">
+<a class="brand" href="#top"><img src="assets/logo.webp" width="240" height="173" alt="JP's Legacy Painting LLC"><span>Wenatchee</span></a>
+<div class="nav-links" id="links"><a href="#need">What we do</a><a href="#mix">Mix a floor</a><a href="#family">Our family</a><a href="#ask">Free estimate</a><a class="tel" href="tel:+15094210717">(509) 421-0717</a></div>
+<button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="links"><i></i><i></i></button>
+</nav>
+<main>
+<section class="top" id="top" aria-label="Metallic epoxy floors"><div class="scene">
+<div class="a">
+<picture><source media="(max-width:480px)" srcset="assets/floor-m.webp" width="780" height="1688"><img src="assets/floor.webp" width="1440" height="900" fetchpriority="high" alt="Bronze and pearl metallic epoxy swirled across a floor we poured"></picture>
+<h1><span class="ln">Go on,</span><br><span class="ln">stir the</span> <span class="ln">floor.</span></h1>
+<div class="low"><p>Metallic epoxy floors, painting and drywall by the Perez family of Wenatchee, since 2019.</p><div class="act"><a class="btn li" href="#ask">Get a free estimate</a><a class="t" href="tel:+15094210717">(509) 421-0717</a></div></div>
+</div>
+<div class="home" data-home="top"></div>
+<div class="shade"></div>
+<div class="b"><img class="room" src="assets/room.webp" width="1536" height="1854" fetchpriority="low" decoding="async" alt="The finished floor around an indoor pool, with a glass garage door at the far end">
+<div class="done"><h2><span class="ln">Then</span> <span class="ln">it sets.</span></h2><p>This is that floor, around a pool. The colors are blended to order and finished with a high-gloss clear coat.</p></div></div>
+</div></section>
+
+<section class="need" id="need" aria-labelledby="nh">
+<h2 id="nh">What needs doing?</h2>
+<p class="lead">Written estimates are free and we answer within one business day. We work Monday to Friday, 8 to 5, from Wenatchee to Chelan, Leavenworth, Quincy and Omak.</p>
+<details name="n" open><summary>A floor<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16" stroke="currentColor" stroke-width="3"/></svg></summary><div class="in"><img src="assets/garage.webp" srcset="assets/garage-m.webp 760w, assets/garage.webp 1400w" sizes="(min-width:900px) 60vw, 92vw" width="1400" height="1050" loading="lazy" decoding="async" alt="A garage with a gray flake epoxy floor"><p>Metallic swirls, decorative flake like this one, or a solid color. For garages, basements, shops and showrooms, over concrete we grind and repair first.</p><a class="btn" href="#ask" data-m="I need a floor done: ">Ask about a floor</a></div></details>
+<details name="n"><summary>The inside of the house<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16" stroke="currentColor" stroke-width="3"/></svg></summary><div class="in"><img src="assets/inside.webp" srcset="assets/inside-m.webp 760w, assets/inside.webp 1400w" sizes="(min-width:900px) 60vw, 92vw" width="1400" height="1185" loading="lazy" decoding="async" alt="A great room with painted walls, a timber beam and tall windows over the water"><p>Walls, ceilings, trim, doors and cabinets. We cover the floors and furniture and go room by room, so most of the time you can stay home while we work.</p><a class="btn" href="#ask" data-m="I need inside painting: ">Ask about inside</a></div></details>
+<details name="n"><summary>The outside<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16" stroke="currentColor" stroke-width="3"/></svg></summary><div class="in"><img src="assets/outside.webp" srcset="assets/outside-m.webp 760w, assets/outside.webp 1400w" sizes="(min-width:900px) 60vw, 92vw" width="1400" height="1050" loading="lazy" decoding="async" alt="A white board and batten house with black trim behind a pool"><p>We wash, scrape, sand, caulk and prime it ourselves, then paint. Late spring to early fall is best. If only the south and west walls need it, we will tell you.</p><a class="btn" href="#ask" data-m="I need outside painting: ">Ask about outside</a></div></details>
+<details name="n"><summary>A hole in the wall<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16" stroke="currentColor" stroke-width="3"/></svg></summary><div class="in"><img src="assets/drywall.webp" srcset="assets/drywall-m.webp 760w, assets/drywall.webp 1400w" sizes="(min-width:900px) 60vw, 92vw" width="1400" height="1050" loading="lazy" decoding="async" alt="A new room with drywall hung and taped"><p>One patch or every room. We hang it, tape it, match the texture in most cases, and paint it to blend. A patch usually takes a couple of visits.</p><a class="btn" href="#ask" data-m="I need drywall work: ">Ask about drywall</a></div></details>
+<details name="n"><summary>Bare wood<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16" stroke="currentColor" stroke-width="3"/></svg></summary><div class="in"><img src="assets/wood.webp" srcset="assets/wood-m.webp 760w, assets/wood.webp 1400w" sizes="(min-width:900px) 60vw, 92vw" width="1400" height="1094" loading="lazy" decoding="async" alt="A clear coated wood plank ceiling over a porch"><p>Decks, doors, beams and wood ceilings. We test the stain on your own wood first, because the same color reads differently on every species.</p><a class="btn" href="#ask" data-m="I need wood stained or sealed: ">Ask about wood</a></div></details>
+<details name="n"><summary>A new build or a business<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16" stroke="currentColor" stroke-width="3"/></svg></summary><div class="in"><img src="assets/build.webp" srcset="assets/build-m.webp 760w, assets/build.webp 1230w" sizes="(min-width:900px) 60vw, 92vw" width="1230" height="923" loading="lazy" decoding="async" alt="A new dark house with wood siding and timber posts at dusk"><p>Drywall, texture, paint, stain and floors on one estimate, from the first sheet to the punch list. For shops and offices we can work evenings and weekends.</p><a class="btn" href="#ask" data-m="I have a new build or business: ">Ask about a project</a></div></details>
+</section>
+
+<section class="mix" id="mix" aria-labelledby="mh">
+<div><h2 id="mh">Now mix your own.</h2><p><span id="how" hidden>Pick two colors<span class="dr"> and drag through them</span>. </span>This is our bronze floor, recolored on screen for ideas. We blend the real one to order and bring samples.</p></div>
+<div class="tray"><img src="assets/mix.webp" width="1080" height="740" loading="lazy" decoding="async" alt="Close view of the swirls in a bronze metallic floor"><div class="home" data-home="mix"></div></div>
+<div class="sets" id="sets" hidden><fieldset><legend>Mostly</legend><div class="sw" data-k="0"></div></fieldset><fieldset><legend>Swirled with</legend><div class="sw" data-k="1"></div></fieldset>
+<p class="name" aria-live="polite">Bronze with pearl</p></div>
+<div><a class="btn li" id="use" href="#ask" data-m="I would like a metallic floor, bronze with pearl. ">Ask about this mix</a></div>
+</section>
+
+<section class="walk" id="walk" aria-labelledby="wh">
+<h2 id="wh">When can you walk on&nbsp;it?</h2>
+<div class="st">
+<figure><img src="assets/pour.webp" width="900" height="1200" loading="lazy" decoding="async" alt="One of the crew pouring a ribbon of gray epoxy along a garage door"><figcaption><b>First, nobody.</b>Day one is grinding and crack repair. Then we pour.</figcaption></figure>
+<figure><img src="assets/spikes.webp" width="900" height="1141" loading="lazy" decoding="async" alt="Spiked epoxy shoes standing on a flake floor"><figcaption><b>Then, only us.</b>These are spiked shoes. They are how we cross a wet coat.</figcaption></figure>
+<figure class="wide"><img src="assets/socks.webp" width="856" height="786" loading="lazy" decoding="async" alt="Looking down at two feet in white socks on a bronze and pearl metallic floor"><figcaption><b>Then, socks.</b>Usually the day after the final coat for light foot traffic. Cars wait for the full cure. You get the exact dates before we start.</figcaption></figure>
+</div>
+</section>
+
+<section class="fam" id="family" aria-labelledby="fh">
+<div><h2 id="fh">You get the Perez family.</h2><p>Tony and Johanna Perez started JP's Legacy Painting here in 2019, with over a decade in the trade behind them. The kids grew up around it and worked in it too. That is why every job carries the family name.</p></div>
+<div class="said">
+<blockquote>“Tony and his people did almost all the sheetrock in my house, and did an awesome job on the finishing. He is a man of integrity.”<footer>Robert Acklin, review posted on our website</footer></blockquote>
+<blockquote>“They take great pride in the work they do.”<footer>Maricsa Montoya, review posted on our website</footer></blockquote>
+</div>
+<img class="tony" src="assets/tony.webp" width="720" height="1107" loading="lazy" decoding="async" alt="Tony Perez in a black JP's Legacy Painting hoodie">
+</section>
+
+<section class="end" id="ask" aria-labelledby="eh">
+<div class="pour"><img src="assets/mix.webp" width="1080" height="740" loading="lazy" decoding="async" alt=""><div class="home" data-home="end"></div>
+<div><h2 id="eh">Let's pick your colors.</h2></div>
+<div><a class="num" href="tel:+15094210717">(509) 421-0717</a><p>Call or text. <span id="open">Monday to Friday, 8 AM to 5 PM.</span></p></div></div>
+<div class="ask"><form id="form" novalidate><label>Name<input name="name" autocomplete="name"></label><label>Phone<input name="phone" type="tel" autocomplete="tel"></label><label>What needs doing, and which town?<textarea name="msg" rows="4"></textarea></label><button class="btn" type="submit">Request my free estimate</button><p class="note" role="status"></p></form>
+<div class="facts"><p><a href="mailto:projects@jpslegacypainting.com">projects@jpslegacypainting.com</a></p><p>Based in Wenatchee, WA. We also work in East Wenatchee, Chelan, Manson, Leavenworth, Cashmere, Entiat, Orondo, Quincy, Waterville, Malaga, Omak, Okanogan, Tonasket, Brewster and Rock Island.</p><p>Licensed, bonded and insured. WA license JPSLELP812N8.</p></div></div>
+</section>
+</main>
+<div class="bar off"><a href="tel:+15094210717">Call (509) 421-0717</a><a href="#ask">Free estimate</a></div>
+<footer class="foot"><span>JP's Legacy Painting LLC, Wenatchee, WA</span><div><a href="https://www.facebook.com/jpslegacypainting">Facebook</a><a href="https://www.instagram.com/jpslegacypainting">Instagram</a><a href="#top">Stir it again</a></div></footer>
+<script defer src="assets/lib/gsap.min.js"></script><script defer src="assets/lib/ScrollTrigger.min.js"></script>
+<script>
+(function(){
+var d=document,W=window,R=d.documentElement,$=function(s,r){return(r||d).querySelector(s)},$$=function(s,r){return[].slice.call((r||d).querySelectorAll(s))};
+var n=$('#nav'),t=$('.nav-toggle');
+function menu(o){n.classList.toggle('open',o);t.setAttribute('aria-expanded',o);t.setAttribute('aria-label',o?'Close menu':'Open menu');d.body.style.overflow=o?'hidden':''}
+t.addEventListener('click',function(){menu(!n.classList.contains('open'))});$$('.nav-links a').forEach(function(a){a.addEventListener('click',function(){menu(false)})});
+d.addEventListener('keydown',function(e){if(e.key==='Escape'&&n.classList.contains('open')){menu(false);t.focus()}});addEventListener('resize',function(){if(innerWidth>768&&n.classList.contains('open'))menu(false)});
+$('#form').addEventListener('submit',function(e){e.preventDefault();$('.note').textContent='This is a preview, so the form is not connected yet. Call (509) 421-0717.'});
+var ta=$('textarea');d.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-m]');if(a&&(!ta.value||ta._own)){ta.value=a.dataset.m;ta._own=1}});ta.addEventListener('input',function(){ta._own=0});
+var cb=$('.bar'),gt=$('#ask'),tp=$('#top');function chrome(){n.classList.toggle('solid',tp.getBoundingClientRect().bottom<innerHeight*.58);cb.classList.toggle('off',scrollY<innerHeight*.5||gt.getBoundingClientRect().top<innerHeight*.8)}addEventListener('scroll',chrome,{passive:true});chrome();
+/* open or closed, by the posted hours, in Wenatchee time */
+try{var q={};new Intl.DateTimeFormat('en-US',{timeZone:'America/Los_Angeles',weekday:'short',hour:'numeric',hourCycle:'h23'}).formatToParts(new Date()).forEach(function(x){q[x.type]=x.value});var wk=!/Sat|Sun/.test(q.weekday),h=+q.hour;$('#open').textContent=wk&&h>=8&&h<17?'Open now, until 5 PM.':'Closed right now. Monday to Friday, 8 AM to 5 PM.'}catch(e){}
+
+/* the two trays of color */
+var M=[[['Bronze','#6b4426'],['Graphite','#3d4147'],['Teal','#0f6466'],['Navy','#1f3a6b'],['Plum','#5b2b4c'],['Moss','#4a5a2a']],[['Pearl','#e9e1dd'],['Silver','#b9c4cc'],['Copper','#d98a55'],['Gold','#dcb45a'],['Sky','#8fcbe0'],['Lime','#7fe05a']]],pick=[0,0],mixed=function(){};
+$('#sets').hidden=$('#how').hidden=false;M.forEach(function(set,k){var box=$('.sw[data-k="'+k+'"]');set.forEach(function(c,i){var l=d.createElement('label'),r=d.createElement('input'),s=d.createElement('span');r.type='radio';r.name=k?'vein':'base';r.checked=!i;r.setAttribute('aria-label',c[0]);l.title=c[0];s.style.setProperty('--c',c[1]);l.append(r,s);box.append(l);r.addEventListener('change',function(){pick[k]=i;var t=M[0][pick[0]][0]+' with '+M[1][pick[1]][0].toLowerCase();$('.name').textContent=t;$('.tray').style.setProperty('--b',M[0][pick[0]][1]);$('#use').dataset.m='I would like a metallic floor, '+t.toLowerCase()+'. ';mixed()})})});
+function rgb(h){return[1,3,5].map(function(i){return parseInt(h.substr(i,2),16)/255})}
+
+if(!R.classList.contains('cine'))return;
+d.addEventListener('DOMContentLoaded',function(){
+if(!W.gsap||!W.ScrollTrigger){R.classList.remove('cine');return}
+gsap.registerPlugin(ScrollTrigger);ScrollTrigger.config({ignoreMobileResize:true});
+
+/* Everything is measured in photo widths. The photo is 1 wide and AR tall. */
+var PW=1536,AR=1854/1536,G=null,st={cam:0,s:0,i1:1,i2:0,wet:1,set:0,gl:-1};
+function view(c,X,V){ /* c=0: close on the floor. c=1: the whole room. */
+ var as=X/V,ha=846/PW,wa=ha*as,h0=ha,x0=770/PW-wa/2,y0=AR-h0;
+ /* wide screens: the biggest piece of bare floor, clear of the pool and of both metal walls */
+ if(as>=.8){var bt=Math.min(1854,(2480+1015*as)/(as+.79)),y0=1015/PW;h0=bt/PW-y0;wa=h0*as;x0=((bt-1130)*.4+1536-(bt-1400)*.39)/2/PW-wa/2}
+ var wb=Math.min(1,AR*as),h1=wb/as,x1=as<.8?Math.max(0,Math.min(1-wb,700/PW-wb/2)):(1-wb)/2,y1=(AR-h1)*.27;
+ var w=wa*Math.pow(wb/wa,c),k=Math.abs(wb-wa)<1e-4?c:(w-wa)/(wb-wa),e=c*c*(3-2*c);k=k*.5+e*.5;
+ return[x0+(x1-x0)*k,y0+(y1-y0)*k,w]}
+
+var VS='#version 300 es\nvoid main(){vec2 p=vec2(gl_VertexID==1?3.:-1.,gl_VertexID==2?3.:-1.);gl_Position=vec4(p,0,1);}';
+/* pass one, small: how far each bit of pigment has been carried (xy) and how fast it is going (zw) */
+var SIM=`#version 300 es
+precision highp float;uniform sampler2D f;uniform vec2 N;uniform float dt,T,K,H,L;uniform vec4 P;uniform float Z;out vec4 o;
+void main(){vec2 u=gl_FragCoord.xy/N,x=vec2(u.x,u.y*H);vec4 c=texture(f,u);
+ float a=x.y*9.+T*.31,b=x.x*8.-T*.23,e=(x.x+x.y)*13.+T*.17,g=(x.x-x.y)*11.-T*.27;
+ vec2 am=vec2(sin(a)*.6+cos(e)*.45-cos(g)*.35,cos(b)*.6-cos(e)*.45-cos(g)*.35)*K;
+ vec2 v=c.zw+am,q=x-v*dt;vec4 s=texture(f,vec2(q.x,q.y/H));
+ vec2 D=(s.xy-v*dt)*exp(-L*dt),V=s.zw*exp(-2.3*dt);
+ if(Z>0.){vec2 r=x-P.xy;float k=exp(-dot(r,r)/(Z*Z)),z2=Z*Z;V+=(P.zw*(1.-2.*dot(r,r)/z2)+2.*r*dot(r,P.zw)/z2)*k;}
+ float l=length(D),y=length(V);D*=1./(1.+pow(l/.34,4.));o=vec4(D,V*min(1.,.8/max(y,.001)));}`;
+/* pass two: their photo, seen through that */
+var FS=`#version 300 es
+precision highp float;uniform sampler2D a,m,f,t1,t2;uniform vec2 R;uniform vec3 C;uniform float H,M,S,W,E,GL,Q,DM;uniform vec2 I;uniform vec4 r1,r2;uniform vec3 b0,v0,b1,v1;out vec4 o;
+uniform vec4 K[6];
+const vec4 J[4]=vec4[4](vec4(.32,.36,.16,1.),vec4(.66,.32,.15,-1.1),vec4(.5,.2,.13,.8),vec4(.52,.52,.13,-.9));
+float ink(sampler2D t,vec4 r,vec2 q){vec2 u=(q-r.xy)/r.zw;return u.x<0.||u.y<0.||u.x>1.||u.y>1.?0.:texture(t,u).a;}
+vec3 pig(float L,float n,vec3 b,vec3 v){float w=smoothstep(.27,.60,L),k=smoothstep(.06,.36,L);return mix(mix(b*.3,b*1.15,k),v*(.6+.6*L),w)*(1.+(n-L)*1.1);}
+void main(){vec2 p=C.xy+vec2(gl_FragCoord.x,R.y-gl_FragCoord.y)/R.x*C.z;vec2 u=vec2(p.x,p.y/H);
+ float mk=M>.5?texture(m,u).r:1.;vec2 dd=texture(f,u).xy*E*mk;vec2 q=p+dd;
+ if(S>0.){if(M>.5){for(int i=0;i<6;i++){vec2 r=q-K[i].xy;float n=K[i].w*S*mk*exp(-dot(r,r)/(K[i].z*K[i].z)),c=cos(n),s=sin(n);q=K[i].xy+vec2(c*r.x-s*r.y,s*r.x+c*r.y);}}
+  else{for(int i=0;i<4;i++){vec2 r=q-J[i].xy;float n=J[i].w*S*exp(-dot(r,r)/(J[i].z*J[i].z)),c=cos(n),s=sin(n);q=J[i].xy+vec2(c*r.x-s*r.y,s*r.x+c*r.y);}}}
+ vec2 uq=vec2(q.x,q.y/H);float ok=M>.5?smoothstep(.12,.5,texture(m,uq).r):1.;vec3 c=texture(a,uq,-.6).rgb;if(ok<1.)c=mix(texture(a,u).rgb,c,ok);
+ vec2 g=q-p;
+ if(M>.5){float L=dot(c,vec3(.3,.59,.11));float sw=min(1.,S*1.6)*W*ok*mk,re=clamp((dot(textureLod(a,uq-vec2(.003,.0025),2.6).rgb,vec3(.3,.59,.11))-dot(textureLod(a,uq+vec2(.003,.0025),2.6).rgb,vec3(.3,.59,.11)))*3.,-.35,.5)*sw;
+  c=mix(c,mix(vec3(L),c,1.35)*1.2,W*mk*(.6+.4*min(1.,S*1.6)));c*=1.+re;c+=max(re,0.)*vec3(.16,.13,.11);c=mix(c,pow(max(c,0.)*vec3(1.36,1.24,1.14),vec3(1.38,1.42,1.42))*(1.-.26*smoothstep(.45,.85,L)),I.x*W*(1.-.8*min(1.,S*1.6)));
+  float n=ink(t1,r1,q)*I.x+ink(t2,r2,q)*I.y;c=mix(c,vec3(.95,.92,.90)*(.88+.2*L),clamp(n,0.,1.));
+  /* wet resin: a soft window light that bends where the pigment has moved */
+  float z=p.x*.8+p.y*.55+g.x*.7-g.y*.6;c+=W*mk*.075*smoothstep(.55,1.,sin(z*13.+1.))*vec3(.9,.97,1.);
+  /* the clear coat: one pass of light when it sets */
+  float y=p.x*.5+p.y-GL;c+=mk*.34*exp(-y*y*260.)*(.45+L)*vec3(1.,.98,.94);
+ }else{float e=length(p-vec2(.5,H*.5)+g*1.3)*1.25;float k=smoothstep(Q-.12,Q+.02,e);float n=dot(c,vec3(.3,.59,.11)),L=dot(textureLod(a,uq,2.2).rgb,vec3(.3,.59,.11));c=mix(pig(L,n,b1,v1),pig(L,n,b0,v0),k)*DM;
+  float z=p.x*.8+p.y*.55+g.x*.9-g.y*.7;c+=.05*smoothstep(.6,1.,sin(z*12.+.6));}
+ o=vec4(c,1);}`;
+
+function start(done){
+ var cv=d.createElement('canvas');cv.setAttribute('aria-hidden','true');var g=cv.getContext('webgl2',{alpha:false,antialias:false,powerPreference:'low-power'});if(!g||!g.getExtension('EXT_color_buffer_float')&&!g.getExtension('EXT_color_buffer_half_float'))return;
+ function prog(fs){var p=g.createProgram();[[g.VERTEX_SHADER,VS],[g.FRAGMENT_SHADER,fs]].forEach(function(q){var s=g.createShader(q[0]);g.shaderSource(s,q[1]);g.compileShader(s);g.attachShader(p,s)});g.linkProgram(p);return p}
+ function names(p){if(!g.getProgramParameter(p,g.LINK_STATUS))return null;var U={},c=g.getProgramParameter(p,g.ACTIVE_UNIFORMS);for(var i=0;i<c;i++){var k=g.getActiveUniform(p,i).name.replace('[0]','');U[k]=g.getUniformLocation(p,k)}return{p:p,U:U}}
+ var A=prog(SIM),B=prog(FS),px=g.getExtension('KHR_parallel_shader_compile');
+ /* wait for the graphics chip to finish without holding up the page */
+ (function poll(n){if(px&&n<90&&!(g.getProgramParameter(A,px.COMPLETION_STATUS_KHR)&&g.getProgramParameter(B,px.COMPLETION_STATUS_KHR)))return setTimeout(poll,40,n+1);A=names(A);B=names(B);if(A&&B)done(rig())})(0);
+ function rig(){
+ function tex(unit){var t=g.createTexture();g.activeTexture(g.TEXTURE0+unit);g.bindTexture(g.TEXTURE_2D,t);[[g.TEXTURE_MIN_FILTER,g.LINEAR],[g.TEXTURE_MAG_FILTER,g.LINEAR],[g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE],[g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE]].forEach(function(q){g.texParameteri(g.TEXTURE_2D,q[0],q[1])});return t}
+ var NX=144,NY=172,F=[0,1].map(function(){var t=tex(0);g.texImage2D(g.TEXTURE_2D,0,g.RGBA16F,NX,NY,0,g.RGBA,g.HALF_FLOAT,null);var b=g.createFramebuffer();g.bindFramebuffer(g.FRAMEBUFFER,b);g.framebufferTexture2D(g.FRAMEBUFFER,g.COLOR_ATTACHMENT0,g.TEXTURE_2D,t,0);return{t:t,b:b}});
+ if(g.checkFramebufferStatus(g.FRAMEBUFFER)!==g.FRAMEBUFFER_COMPLETE)return null;
+ var X4={},home=null,X=0,V=0,dp=1,run=0,last=0,T=0,sp=0,idle=99,q=[],r1=[0,0,1,1],r2=[0,0,1,1],col={b0:rgb(M[0][0][1]),v0:rgb(M[1][0][1]),b1:rgb(M[0][0][1]),v1:rgb(M[1][0][1]),Q:9,s:0},dead=false;
+ g.useProgram(B.p);['a','m','f','t1','t2'].forEach(function(k,i){g.uniform1i(B.U[k],i)});g.useProgram(A.p);g.uniform1i(A.U.f,2);
+ function img(unit,el,mip){var t=tex(unit);g.texImage2D(g.TEXTURE_2D,0,g.RGBA,g.RGBA,g.UNSIGNED_BYTE,el);if(mip){g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MIN_FILTER,g.LINEAR_MIPMAP_LINEAR);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_S,g.MIRRORED_REPEAT);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_T,g.MIRRORED_REPEAT);g.generateMipmap(g.TEXTURE_2D)}return t}
+ function clear(){F.forEach(function(f){g.bindFramebuffer(g.FRAMEBUFFER,f.b);g.clearColor(0,0,0,0);g.clear(g.COLOR_BUFFER_BIT)});q=[]}
+ clear();
+ /* the headline as pigment: drawn where the real one sits, then laid on the floor */
+ function words(el,c,unit){var B0=$('.scene').getBoundingClientRect(),L=$$('.ln',el),bx=L.map(function(l){var y=gsap.getProperty(l,'y')||0;var r=l.getBoundingClientRect();return[r.left-B0.left,r.top-B0.top,r.width,r.height]}),pad=20,x0=Math.min.apply(0,bx.map(function(b){return b[0]}))-pad,y0=bx[0][1]-pad,x1=Math.max.apply(0,bx.map(function(b){return b[0]+b[2]}))+pad,e=bx[bx.length-1],y1=e[1]+e[3]+pad,k=Math.min(2,W.devicePixelRatio||1);
+  var c2=d.createElement('canvas');c2.width=Math.ceil((x1-x0)*k);c2.height=Math.ceil((y1-y0)*k);var x=c2.getContext('2d'),cs=getComputedStyle(L[0]);x.scale(k,k);x.font=cs.fontSize+' Boldonse';x.fillStyle='rgb(240,235,232)';x.textBaseline='alphabetic';L.forEach(function(l,i){var m=x.measureText(l.textContent),a=m.fontBoundingBoxAscent,z=m.fontBoundingBoxDescent;x.fillText(l.textContent,bx[i][0]-x0,bx[i][1]-y0+(bx[i][3]-a-z)/2+a)});
+  if(X4[unit])g.deleteTexture(X4[unit]);X4[unit]=img(unit,c2);var v=view(c,X,V),s=v[2]/X;return[v[0]+x0*s,v[1]+y0*s,(x1-x0)*s,(y1-y0)*s]}
+ function size(){if(!home)return;X=home.clientWidth;V=home.clientHeight;dp=Math.min(W.devicePixelRatio||1,X>820?1.75:1.5);var w=Math.round(X*dp),h=Math.round(V*dp);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}if(home.dataset.home==='top'&&X4.room){r1=words($('h1'),0,3);r2=words($('.done h2'),1,4)}wake();if(home.dataset.home!=='top')idle=9}
+ function cover(){var as=X/V,H=740/1080,w=Math.min(1,H*as);return[(1-w)/2,(H-w/as)/2,w]}
+ function frame(ts){run=0;if(dead||!home)return;var hero=home.dataset.home==='top',k=hero?X4.room:X4.mix;if(!k)return;var dt=Math.min(.033,(ts-last)/1000||.016);last=ts;idle+=dt;
+  var H=hero?AR:740/1080,vw=hero?view(st.cam,X,V):cover(),live=idle<4?1:0;sp+=(live-sp)*Math.min(1,dt*(live?3:2.2));if(!live&&sp<.012)sp=0;T+=dt*sp;
+  g.useProgram(A.p);g.disable(g.BLEND);g.viewport(0,0,NX,NY);var U=A.U,jobs=q.splice(0,3);if(!jobs.length)jobs=[null];
+  jobs.forEach(function(j,i){g.bindFramebuffer(g.FRAMEBUFFER,F[1].b);g.activeTexture(g.TEXTURE2);g.bindTexture(g.TEXTURE_2D,F[0].t);g.uniform2f(U.N,NX,NY);g.uniform1f(U.dt,dt/jobs.length*(sp>0||j?1:0));g.uniform1f(U.T,T*2.2);g.uniform1f(U.K,(hero?.011+.05*st.s:.02)*sp);g.uniform1f(U.H,H);g.uniform1f(U.L,hero?1+2.5*st.set:.16);if(j){g.uniform4f(U.P,j[0],j[1],j[2],j[3]);g.uniform1f(U.Z,j[4])}else g.uniform1f(U.Z,0);g.drawArrays(g.TRIANGLES,0,3);F.reverse()});
+  g.bindFramebuffer(g.FRAMEBUFFER,null);g.viewport(0,0,cv.width,cv.height);g.useProgram(B.p);U=B.U;g.activeTexture(g.TEXTURE0);g.bindTexture(g.TEXTURE_2D,k);g.activeTexture(g.TEXTURE2);g.bindTexture(g.TEXTURE_2D,F[0].t);
+  g.uniform2f(U.R,cv.width,cv.height);g.uniform3f(U.C,vw[0],vw[1],vw[2]);g.uniform1f(U.H,H);g.uniform1f(U.M,hero?1:0);g.uniform1f(U.S,hero?st.s:col.s);g.uniform1f(U.W,st.wet);g.uniform1f(U.E,hero?1-st.set:1);g.uniform1f(U.GL,st.gl);g.uniform1f(U.Q,col.Q);g.uniform1f(U.DM,hero?1:home.dataset.home==='end'?.7:1);g.uniform2f(U.I,st.i1,st.i2);g.uniform4f(U.r1,r1[0],r1[1],r1[2],r1[3]);g.uniform4f(U.r2,r2[0],r2[1],r2[2],r2[3]);var w=r1[2],cy=r1[1]+r1[3]*.52,rr=X<V?w*.4:w*.27;g.uniform4fv(U.K,[r1[0]+w*.27,cy+r1[3]*.08,rr,4.4, r1[0]+w*.72,cy-r1[3]*.06,rr,-4.8, .52,1.07,.14,-3.8, .30,.86,.13,3.2, .78,.98,.15,3.9, .5,.9,.2,1.5]);['b0','v0','b1','v1'].forEach(function(n){g.uniform3f(U[n],col[n][0],col[n][1],col[n][2])});
+  g.drawArrays(g.TRIANGLES,0,3);if(!cv.classList.contains('on')){cv.classList.add('on');if(hero)R.classList.add('gl')}
+  if(!d.hidden&&(sp>0||q.length||live))ask()}
+ function ask(){if(!run&&home&&!dead)run=requestAnimationFrame(frame)}
+ function wake(){idle=0;ask()}
+ function move(h){if(h===home)return;if(run){cancelAnimationFrame(run);run=0}home=h;if(!h)return;clear();sp=0;cv.classList.remove('on');h.append(cv);if(h.dataset.home!=='top')load('mix','assets/mix.webp');size()}
+ function load(k,u){if(X4[k])return;X4[k]=0;var i=new Image();i.src=u;return i.decode().then(function(){if(dead)return;X4[k]=img(0,i,1);size()}).catch(function(){})}
+ /* one canvas, three places it can be poured. It lives in whichever is on screen. */
+ var seen=new Map(),io=new IntersectionObserver(function(es){es.forEach(function(e){seen.set(e.target,e.isIntersecting?e.intersectionRect.height:0)});var b=null,h=0;seen.forEach(function(v,k){if(v>h){h=v;b=k}});move(b)},{threshold:[0,.05,.25,.5,.75]});
+ $$('.home').forEach(function(h){io.observe(h)});
+ /* stirring: mouse, or a finger, even while the page scrolls under it */
+ var lp={};function stir(x,y,id){if(!home||!X)return;var r=home.getBoundingClientRect();if(y<r.top||y>r.bottom||x<r.left||x>r.right){delete lp[id];return}var hero=home.dataset.home==='top',v=hero?view(st.cam,X,V):cover(),s=v[2]/X,px=v[0]+(x-r.left)*s,py=v[1]+(y-r.top)*s,o=lp[id];lp[id]=[px,py];if(!o)return;var dx=px-o[0],dy=py-o[1],l=Math.hypot(dx,dy);if(l<.002)return;var k=Math.min(l,.12)/l*(hero?2.4*(1-st.set):1.9);if(q.length<6)q.push([px,py,dx*k,dy*k,v[2]*(hero?.105:.12)]);wake()}
+ addEventListener('mousemove',function(e){stir(e.clientX,e.clientY,'m')},{passive:true});
+ addEventListener('touchmove',function(e){for(var i=0;i<e.changedTouches.length;i++){var c=e.changedTouches[i];stir(c.clientX,c.clientY,c.identifier)}},{passive:true});
+ addEventListener('touchend',function(e){for(var i=0;i<e.changedTouches.length;i++)delete lp[e.changedTouches[i].identifier]},{passive:true});
+ var rz;addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(function(){if(home&&(home.clientWidth!==X||Math.abs(home.clientHeight-V)>2))size()},120)});
+ d.addEventListener('visibilitychange',function(){if(!d.hidden)ask()});
+ cv.addEventListener('webglcontextlost',function(){dead=true;G=null;io.disconnect();cv.remove();R.classList.remove('gl');draw()});
+ mixed=function(){col.b0=col.b1;col.v0=col.v1;col.b1=rgb(M[0][pick[0]][1]);col.v1=rgb(M[1][pick[1]][1]);gsap.killTweensOf(col);gsap.fromTo(col,{Q:0},{Q:1.5,duration:1.5,ease:'power2.inOut',onUpdate:wake});gsap.to(col,{s:'+=1.35',duration:2.1,ease:'power3.out'})};
+ return{wake:function(){if(home&&home.dataset.home==='top')wake()},ready:function(){var i=new Image(),r=$('.room');i.src='assets/mask.png';return Promise.all([i.decode(),r.decode().then(function(){return W.createImageBitmap?createImageBitmap(r):r}),d.fonts.load('40px Boldonse')]).then(function(q){X4.mk=img(1,i);X4.room=img(0,q[1],1);h1.style.opacity=h2.style.opacity=room.style.opacity='';size()})}}}}
+
+/* without the shader the same story is two photos and two lines */
+var h1=$('h1'),room=$('.room'),h2=$('.done h2'),fb=false;
+function draw(){if(G)return G.wake();if(R.classList.contains('gl'))return;var a=Math.max(0,Math.min(1,(st.cam-.25)/.45));room.style.opacity=a;h1.style.opacity=Math.max(0,1-st.s*2-st.cam*4);h2.style.opacity=a}
+var L=gsap.timeline({defaults:{ease:'none'},onUpdate:draw,scrollTrigger:{trigger:'#top',start:'top top',end:'bottom bottom',scrub:.45,invalidateOnRefresh:true}});
+L.to(st,{s:1,duration:.4,ease:'sine.in'},.02).to('.low',{autoAlpha:0,duration:.1},.05).to('.shade',{opacity:0,duration:.14},.08).to('.shade',{opacity:1,duration:.12},.72)
+ .to(st,{i1:0,duration:.13},.35).to(st,{i2:1,duration:.12},.41)
+ .to(st,{s:0,duration:.4,ease:'sine.out'},.44).to(st,{cam:1,duration:.5,ease:'sine.inOut'},.36)
+ .to(st,{wet:0,duration:.25},.6).to(st,{set:1,duration:.18},.64)
+ .set('.done',{visibility:'visible'},.6).fromTo('.done p',{opacity:0},{opacity:1,duration:.08},.88)
+ .fromTo('.done h2 .ln',{opacity:0},{opacity:1,duration:.001},.855).set(st,{i2:0},.857)
+ .fromTo(st,{gl:.1},{gl:2.1,duration:.16,immediateRender:false},.83).to({},{duration:.02},1);
+if(d.fonts&&d.fonts.ready)d.fonts.ready.then(function(){ScrollTrigger.refresh()});
+/* the shader waits until the first screen has painted */
+function boot(){start(function(o){if(!o)return;G=o;o.ready().then(function(){draw()}).catch(function(){G=null})})}
+if(d.readyState==='complete')setTimeout(boot,60);else addEventListener('load',function(){setTimeout(boot,60)});
+$$('.low a').forEach(function(a){a.addEventListener('focus',function(){if(scrollY>innerHeight*.15&&a.matches(':focus-visible'))scrollTo({top:0,behavior:'instant'})})});
+});
+})();
+</script>
+</body>
+</html>
